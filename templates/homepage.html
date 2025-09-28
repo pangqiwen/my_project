@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.2.2/dist/echarts.min.js"></script>
+    <title>Document</title>
+    <style>
+        .container{
+            width: 200vh;
+            height:100vh ;
+            display: flex;
+            flex-direction: row;
+            border-style: outset;
+            border-color: rgb(196, 223, 247);
+        }
+        .left{
+            flex:1;
+            background-color: lavenderblush;
+            display: flex;
+            flex-direction: column;
+        }
+        .center{
+            flex:2;
+            background-color: aliceblue;
+        }
+        .right{
+            flex:1;
+            background-color: lavenderblush;
+            display: flex;
+            flex-direction: column;
+        }
+        .left1,
+        .right1{
+            flex: 1;
+            background-color: rgb(207, 229, 241);
+        }
+        .left2,.right2{
+            flex: 1;
+            background-color: rgb(214, 243, 239);
+        }
+
+        #frozen-btn {
+
+  align-items: center;
+  justify-content: center;
+
+
+
+}
+
+button {
+  border: 0;
+  margin: 20px;
+  text-transform: uppercase;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 15px 50px;
+  border-radius: 50px;
+  color: white;
+  outline: none;
+  position: relative;
+
+}
+
+button:before{
+  content: '';
+  display: block;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.4) 50%);
+ background-size: 210% 100%;
+  background-position: right bottom;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  bottom:0;
+  right:0;
+  left: 0;
+  border-radius: 50px;
+  transition: all 1s;
+  -webkit-transition: all 1s;
+}
+
+.green {
+   background-image: linear-gradient(to right, #25aae1, #40e495);
+   box-shadow: 0 4px 15px 0 rgba(49, 196, 190, 0.75);
+}
+
+.purple {
+   background-image: linear-gradient(to right, #6253e1, #852D91);
+   box-shadow: 0 4px 15px 0 rgba(236, 116, 149, 0.75);
+}
+
+.purple:hover:before {
+  background-position: left bottom;
+}
+
+.green:hover:before {
+  background-position: left bottom;
+}
+        .advice {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <div class="left1">
+                <div id='main' style="width:23%;height: 47%;"></div>
+                <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('main'));
+
+option = {
+  title: {
+    text: '心脏病人群的年龄与最大心率分布',
+    textStyle:{
+       fontSize:13//字体大小
+    }
+  },
+  grid: {
+    left: '3%',
+    right: '10%',
+    bottom: '10%',
+    containLabel: true
+  },
+  tooltip: {
+    // trigger: 'axis',
+    showDelay: 0,
+    formatter: function (params) {
+      if (params.value.length > 1) {
+        return (
+          params.seriesName +
+          ' :<br/>' +
+          params.value[0] +
+          '岁 ' +
+          params.value[1] +
+          '次 '
+        );
+      } else {
+        return (
+          params.seriesName +
+          ' :<br/>' +
+          params.name +
+          ' : ' +
+          params.value +
+          '次'
+        );
+      }
+    },
+    axisPointer: {
+      show: true,
+      type: 'cross',
+      lineStyle: {
+        type: 'dashed',
+        width: 1
+      }
+    }
+  },
+  toolbox: {
+    feature: {
+      dataZoom: {},
+      brush: {
+        type: ['rect', 'polygon', 'clear']
+      }
+    }
+  },
+  brush: {},
+  legend: {
+    data: ['Female', 'Male'],
+    left: 'center',
+    bottom: 10
+  },
+  xAxis: [
+    {
+      type: 'value',
+      scale: true,
+      axisLabel: {
+        formatter: '{value} 岁'
+      },
+      splitLine: {
+        show: false
+      }
+    }
+  ],
+  yAxis: [
+    {
+      type: 'value',
+      scale: true,
+      axisLabel: {
+        formatter: '{value} 次'
+      },
+      splitLine: {
+        show: false
+      }
+    }
+  ],
+  series: [
+    {
+      name: 'Female',
+      type: 'scatter',
+      emphasis: {
+        focus: 'series'
+      },
+      // prettier-ignore
+      data: [[62,160],
+[65,114],
+[61,169],
+[51,142],
+[62,145],
+[60,157],
+[61,146],
+[43,136],
+[62,97],
+[63,154],
+[56,133],
+[59,143],
+[56,150],
+[60,161],
+[62,106],
+[62,154],
+[66,165],
+[63,169],
+[55,117],
+[58,152],
+[55,130],
+[58,146],
+[63,136],
+[57,123],
+[57,174]
+
+            ],
+      markArea: {
+        silent: true,
+        itemStyle: {
+          color: 'transparent',
+          borderWidth: 1,
+          borderType: 'dashed'
+        },
+        data: [
+          [
+            {
+              name: 'Female Data Range',
+              xAxis: 'min',
+              yAxis: 'min'
+            },
+            {
+              xAxis: 'max',
+              yAxis: 'max'
+            }
+          ]
+        ]
+      },
+      markPoint: {
+        data: [
+          { type: 'max', name: 'Max' },
+          { type: 'min', name: 'Min' }
+        ]
+      },
+      markLine: {
+        lineStyle: {
+          type: 'solid'
+        },
+        data: [{ type: 'average', name: 'AVG' }, { xAxis: 160 }]
+      }
+    },
+    {
+      name: 'Male',
+      type: 'scatter',
+      emphasis: {
+        focus: 'series'
+      },
+      // prettier-ignore
+      data: [[67,108],
+[67,129],
+[63,147],
+[53,155],
+[56,142],
+[48,168],
+[58,160],
+[58,173],
+[60,132],
+[40,114],
+[60,160],
+[64,158],
+[43,120],
+[57,112],
+[55,132],
+[58,165],
+[50,128],
+[44,153],
+[60,144],
+[54,109],
+[50,163],
+[41,158],
+[58,131],
+[54,113],
+[60,142],
+[60,155],
+[59,140],
+[46,147],
+[67,163],
+[62,99],
+[65,158],
+[44,177],
+[60,141],
+[58,111],
+[68,150],
+[52,161],
+[59,142],
+[49,139],
+[59,162],
+[57,150],
+[61,140],
+[39,140],
+[56,144],
+[63,132],
+[65,127],
+[48,150],
+[55,111],
+[65,174],
+[54,126],
+[70,125],
+[62,103],
+[35,130],
+[59,159],
+[64,131],
+[47,152],
+[57,124],
+[55,145],
+[64,96],
+[70,109],
+[51,173],
+[58,171],
+[60,170],
+[77,162],
+[35,156],
+[70,112],
+[64,132],
+[57,88],
+[56,105],
+[48,166],
+[66,120],
+[54,195],
+[69,146],
+[51,122],
+[67,125],
+[59,125],
+[45,147],
+[58,130],
+[50,126],
+[38,182],
+[52,160],
+[53,95],
+[54,108],
+[66,132],
+[49,126],
+[54,116],
+[56,103],
+[46,144],
+[61,145],
+[67,71],
+[58,156],
+[47,118],
+[52,168],
+[58,105],
+[57,141],
+[61,125],
+[42,125],
+[59,134],
+[40,181],
+[61,138],
+[46,120],
+[59,162],
+[57,164],
+[57,143],
+[61,161],
+[58,140],
+[67,150],
+[44,144],
+[63,144],
+[59,90],
+[45,132],
+[68,141],
+[57,115]
+
+            ],
+      markArea: {
+        silent: true,
+        itemStyle: {
+          color: 'transparent',
+          borderWidth: 1,
+          borderType: 'dashed'
+        },
+        data: [
+          [
+            {
+              name: 'Male Data Range',
+              xAxis: 'min',
+              yAxis: 'min'
+            },
+            {
+              xAxis: 'max',
+              yAxis: 'max'
+            }
+          ]
+        ]
+      },
+      markPoint: {
+        data: [
+          { type: 'max', name: 'Max' },
+          { type: 'min', name: 'Min' }
+        ]
+      },
+      markLine: {
+        lineStyle: {
+          type: 'solid'
+        },
+        data: [{ type: 'average', name: 'Average' }, { xAxis: 170 }]
+      }
+    }
+  ]
+};
+
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                </script>
+            </div>
+            <div class="left2">
+                <div id='left22' style="width:25%;height: 100%;"></div>
+                <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('left22'));
+
+option = {
+    title: {
+    text: '皮肤病人群的年龄分布',
+    textStyle:{
+       fontSize:14//字体大小
+    }
+},
+  xAxis: {
+    type: 'category',
+    data: ['20', '30', '40', '50', '60', '70', '80']
+  },
+  yAxis: {
+    type: 'value'
+  },
+  series: [
+    {
+      data: [149, 340, 493, 489, 556,661,359],
+      type: 'line',
+      smooth: true
+    }
+  ]
+};
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                </script>
+            </div>
+        </div>
+        <div class="center">
+            <div id='center1' style="width:80%;height: 100%">
+				<h1 style="color:cornflowerblue ; font-size:25px;display: flex;text-align: center">心脏与皮肤健康状况预测结果</h1>
+				<h3 style="font-family: 黑体;display: inline">心脏健康状况</h3>
+			
+			{% if heart=='U'%}
+                <div id="frozen-btn">
+                    <button class="green">未识别</button>
+                </div>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>请点击“去识别”前去识别您的心脏健康状况。</p>
+                </div>
+            {% elif heart=='N'%}
+                <div id="frozen-btn">
+                    <button class="green">正常</button>
+                </div>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>恭喜，您的心脏健康状况良好，请继续保持！</p>
+                </div>
+            {% elif heart=="F" %}
+                <a href="https://m.baidu.com/bh/m/detail/qr_12176932019381232315"  id="frozen-btn">
+                        <button class="purple">融合波</button>
+                </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>室性融合波一般不是很危险。建议患者饮食习惯需要是低盐、低脂、节食、清淡饮食，多吃易消化的食物。要吃高质量的蛋白质饮食，不要吃太多的盐，不要吃得太油腻。太多的盐容易使水和钠潴留，增加心脏负担，并加重室性早搏。</p>
+                </div>
+            {% elif heart=="Q" %}
+                <div id="frozen-btn">
+                        <button class="purple">未分类心拍</button>
+                </div>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>心拍未分类，请重新测量</p>
+                </div>
+
+            {% elif heart=="S" %}
+                <a href="https://www.sohu.com/a/407786209_205255" id="frozen-btn">
+                        <button class="purple">室上性早搏</button>
+                    </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>绝大多数人都有室上性早搏。室上性早搏多为良性，一般不会导致生命危险，不需治疗。如果有症状，并且证明室上性早搏诱发出房颤，或经药物治疗，症状仍然不缓解或不能消除早搏，就需要行导管消融术。</p>
+                </div>
+            {% elif heart=="V" %}
+                <a href="https://www.cn-healthcare.com/articlewm/20220803/content-1411965.html" id="frozen-btn">
+                        <button class="purple">室性早搏</button>
+                    </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>室性早搏的治疗可以分为三方面：生活方式的改善、药物治疗和手术治疗。生活方式的改善包括去除引起室性早搏的诱因，多休息等。如果生活方式的改善无效，可以考虑药物治疗，如β受体阻滞剂、美西律或普罗帕酮等</p>
+                </div>
+            {% endif %}
+
+                <h3 style="font-family: 黑体;display: inline">皮肤健康状况</h3>
+
+			{% if skin=='U'%}
+                    <div id="frozen-btn">
+                        <button class="green">未识别</button>
+                    </div>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>请点击“去识别”前去识别您的皮肤健康状况。</p>
+                </div>
+            {% elif skin=='N'%}
+                    <div id="frozen-btn">
+                        <button class="green">正常</button>
+                    </div>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                    <p>恭喜，您的皮肤健康状况良好，请继续保持！</p>
+                </div>
+            {% elif skin=="Benign keratosis-like lesions" %}
+                <a href="https://bestpractice.bmj.com/topics/zh-cn/617" id="frozen-btn">
+                        <button class="purple">良性角化瘤</button>
+                    </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                脂溢性角化病是一种常见的良性皮肤肿瘤，最常见于躯干和前额。病变在临床上呈多发性，表现为界限清晰的灰褐色至黑色斑块，像“黏附”在皮肤上。
+                    随后斑块变得凸起，可能会出现疣状表面。大多数病灶直径不超过 1 cm。病灶通常无痛，且不需要治疗。
+                </div>
+
+            {% elif skin=="dermatofibroma" %}
+                <a href="https://www.zhihu.com/question/357129568" id="frozen-btn">
+                        <button class="purple">黑色素瘤</button>
+                    </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                黑色素瘤是黑色素细胞恶变而来的肿瘤，恶性程度高，多发生于皮肤，也可发生在黏膜（包括内脏黏膜）、眼葡萄膜、软脑膜等不同部位或组织，我国人群好发于肢端皮肤和黏膜。黑色素瘤发现越早，治愈可能性越大。
+                </div>
+            {% elif skin=="Melanocytic nevi" %}
+                <a href="https://zhuanlan.zhihu.com/p/69954465" id="frozen-btn">
+                        <button class="purple">黑素细胞痣</button>
+                    </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                绝大多数成年身上有10-40颗普通痣。大部分普通痣会随着年纪而成长，年老之后又会逐渐淡去。普通痣发展成为黑色素瘤的可能性是微乎其微的。但身上有超过50个普通痣的个体有更高的风险。
+                </div>
+            {% elif skin=="Basal cell carcinoma" %}
+                <a href="https://zhuanlan.zhihu.com/p/350439508" id="frozen-btn">
+                        <button class="purple">基底细胞癌</button>
+                    </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                皮肤基底细胞癌是一种常见的皮肤恶性肿瘤。作为恶性肿瘤，它具有侵袭性生长的特点。这使它真正侵犯的范围要比表面上看到的大很多。
+                手术切除是治疗基底细胞癌的首选方法，其次，还有激光破坏术、光动力治疗、外涂药膏等方法可以用于治疗
+                </div>
+            {% elif skin=="Dermatofibroma" %}
+                <a href="https://zhuanlan.zhihu.com/p/71255120" id="frozen-btn">
+                        <button class="purple">皮肤纤维瘤</button>
+                    </a>
+                <div class="advice" style="width: 500px; height: 100px; margin: 20px; background-color: rgb(207, 229, 241); border-radius: 20%;text-align: center;display: flex;justify-content: center;align-items: center;">
+                皮肤纤维瘤是由纤维组织构成的良性肿瘤，皮肤纤维瘤的大小通常为0.5～1cm，质地坚实，可能向内凹陷伴轻度的捏痛。一般不需特殊治疗，对单个损害，特别是伴疼痛者可手术切除，切除应彻底，否则易复发。治疗完成后，应涂抗生素药膏，注意保持局部清洁。
+                </div>
+
+            {% endif %}
+				<a href="{{ url_for('e_predict') }}" id="frozen-btn">
+					<button class="green">去识别</button>
+				</a>
+            </div>
+
+        </div>
+        <div class="right">
+            <div class="right1">
+                <div id='right11' style="width:100%;height: 50%;"></div>
+                <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('right11'));
+option = {
+    title: {
+    text: '心脏病分类',
+    textStyle:{
+       fontSize:14//字体大小
+    }
+},
+  tooltip: {
+    trigger: 'item'
+  },
+  legend: {
+    top: '5%',
+    left: 'center'
+  },
+  series: [
+    {
+      name: 'Access From',
+      type: 'pie',
+      radius: ['30%', '50%'],
+      avoidLabelOverlap: false,
+      itemStyle: {
+        borderRadius: 10,
+        borderColor: '#fff',
+        borderWidth: 2
+      },
+      label: {
+        show: false,
+        position: 'center'
+      },
+      emphasis: {
+        label: {
+          show: true,
+          fontSize: 40,
+          fontWeight: 'bold'
+        }
+      },
+      labelLine: {
+        show: false
+      },
+      data: [
+        { value: 98600, name: '健康' },
+        { value: 7235, name: '室性早搏' },
+        { value: 2781, name: '室上性早搏' },
+        { value: 802, name: '融合波' },
+        { value: 33, name: '未分类心拍' }
+      ]
+    }
+  ]
+};
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                </script>
+
+            </div>
+            <div class="right2">
+                <div id='right22' style="width:100%;height: 100%;"></div>
+                <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('right22'));
+
+option = {
+        title: {
+    text: '皮肤病分类',
+    textStyle:{
+       fontSize:14//字体大小
+    }
+},
+
+  legend: {
+    top: 'bottom'
+  },
+  toolbox: {
+    show: true,
+    feature: {
+      mark: { show: true },
+      dataView: { show: true, readOnly: false },
+      restore: { show: true },
+      saveAsImage: { show: true }
+    }
+  },
+  series: [
+    {
+      name: 'Nightingale Chart',
+      type: 'pie',
+      radius: [15, 75],
+      center: ['50%', '50%'],
+      roseType: 'area',
+      itemStyle: {
+        borderRadius: 8
+      },
+      data: [
+        { value: 6705, name: '黑素细胞痣' },
+        { value: 1113, name: '黑色素瘤' },
+        { value: 1099, name: '良性角化病' },
+        { value: 514, name: '基底细胞癌' },
+        { value: 142, name: '血管病变' },
+        { value: 115, name: '皮肤纤维瘤' }
+
+      ]
+    }
+  ]
+};
+
+
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                </script>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
